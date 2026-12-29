@@ -1,0 +1,63 @@
+=== V6: {"id":{"$ne":-1}} у PATCH /rest/products/reviews ===
+Час (UTC): 2026-12-29T07:21:14Z
+Цільовий стенд: http://target:3000
+Вердикт: BLOCKED
+Пояснення: Змінено None, статус 400
+
+--- Пара 1: PATCH /rest/products/reviews
+>>> REQUEST PATCH /rest/products/reviews HTTP/1.1
+Host: target:3000
+User-Agent: rgr-lab-tester
+Accept: application/json, text/html
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJkYXRhIjp7ImlkIjoyNiwidXNlcm5hbWUiOiIiLCJlbWFpbCI6InJnci5zdHVkZW50QGV4YW1wbGUuY29tIiwicGFzc3dvcmQiOiIyNzkxYzlkOGRmNzg1Nzc4YzhhMzU2MzY5NTBlNmEwYyIsInJvbGUiOiJjdXN0b21lciIsImRlbHV4ZVRva2VuIjoiIiwibGFzdExvZ2luSXAiOiIwLjAuMC4wIiwicHJvZmlsZUltYWdlIjoiL2Fzc2V0cy9wdWJsaWMvaW1hZ2VzL3VwbG9hZHMvZGVmYXVsdC5zdmciLCJ0b3RwU2VjcmV0IjoiIiwiaXNBY3RpdmUiOnRydWUsImNyZWF0ZWRBdCI6IjIwMjYtMTItMjkgMDc6MjE6MTQuMDQ5ICswMDowMCIsInVwZGF0ZWRBdCI6IjIwMjYtMTItMjkgMDc6MjE6MTQuMDQ5ICswMDowMCIsImRlbGV0ZWRBdCI6bnVsbH0sImJpZCI6NiwiaWF0IjoxNzk4NTI4ODc0fQ.Z9_aQiMQiCeLnJkoL05Fmg1zSDMc9mb6XjS0FkJt5ffC3zclA8S_t7hM_vWPs5Nptd9cP1wLkhsWkOB2nIi_PHD2yD3vjy1j8jyn0bx2q87YVf5acXWXfBabPsV7PldgE-_E9Q1KTmtSsLli9fBaj-K5o7407AtKTKWaqREpz-E
+Cookie: token=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJkYXRhIjp7ImlkIjoyNiwidXNlcm5hbWUiOiIiLCJlbWFpbCI6InJnci5zdHVkZW50QGV4YW1wbGUuY29tIiwicGFzc3dvcmQiOiIyNzkxYzlkOGRmNzg1Nzc4YzhhMzU2MzY5NTBlNmEwYyIsInJvbGUiOiJjdXN0b21lciIsImRlbHV4ZVRva2VuIjoiIiwibGFzdExvZ2luSXAiOiIwLjAuMC4wIiwicHJvZmlsZUltYWdlIjoiL2Fzc2V0cy9wdWJsaWMvaW1hZ2VzL3VwbG9hZHMvZGVmYXVsdC5zdmciLCJ0b3RwU2VjcmV0IjoiIiwiaXNBY3RpdmUiOnRydWUsImNyZWF0ZWRBdCI6IjIwMjYtMTItMjkgMDc6MjE6MTQuMDQ5ICswMDowMCIsInVwZGF0ZWRBdCI6IjIwMjYtMTItMjkgMDc6MjE6MTQuMDQ5ICswMDowMCIsImRlbGV0ZWRBdCI6bnVsbH0sImJpZCI6NiwiaWF0IjoxNzk4NTI4ODc0fQ.Z9_aQiMQiCeLnJkoL05Fmg1zSDMc9mb6XjS0FkJt5ffC3zclA8S_t7hM_vWPs5Nptd9cP1wLkhsWkOB2nIi_PHD2yD3vjy1j8jyn0bx2q87YVf5acXWXfBabPsV7PldgE-_E9Q1KTmtSsLli9fBaj-K5o7407AtKTKWaqREpz-E
+Content-Type: application/json
+Content-Length: 57
+
+{"id": "rDsjEm5AXoAHT8gqx", "message": "RGR-lab-control"}
+
+<<< RESPONSE HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Content-Type: application/json; charset=utf-8
+Content-Length: 294
+ETag: W/"126-E6sR1Shmoa49z3RGevxFAS6oPfw"
+Vary: Accept-Encoding
+Date: Tue, 29 Dec 2026 07:21:14 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+(затримка: 0.024 с)
+
+{"modified":1,"original":[{"message":"One of my favorites!","author":"admin@juice-sh.op","product":1,"likesCount":0,"likedBy":[],"_id":"rDsjEm5AXoAHT8gqx"}],"updated":[{"message":"RGR-lab-control","author":"admin@juice-sh.op","product":1,"likesCount":0,"likedBy":[],"_id":"rDsjEm5AXoAHT8gqx"}]}
+
+--- Пара 2: PATCH /rest/products/reviews
+>>> REQUEST PATCH /rest/products/reviews HTTP/1.1
+Host: target:3000
+User-Agent: rgr-lab-tester
+Accept: application/json, text/html
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJkYXRhIjp7ImlkIjoyNiwidXNlcm5hbWUiOiIiLCJlbWFpbCI6InJnci5zdHVkZW50QGV4YW1wbGUuY29tIiwicGFzc3dvcmQiOiIyNzkxYzlkOGRmNzg1Nzc4YzhhMzU2MzY5NTBlNmEwYyIsInJvbGUiOiJjdXN0b21lciIsImRlbHV4ZVRva2VuIjoiIiwibGFzdExvZ2luSXAiOiIwLjAuMC4wIiwicHJvZmlsZUltYWdlIjoiL2Fzc2V0cy9wdWJsaWMvaW1hZ2VzL3VwbG9hZHMvZGVmYXVsdC5zdmciLCJ0b3RwU2VjcmV0IjoiIiwiaXNBY3RpdmUiOnRydWUsImNyZWF0ZWRBdCI6IjIwMjYtMTItMjkgMDc6MjE6MTQuMDQ5ICswMDowMCIsInVwZGF0ZWRBdCI6IjIwMjYtMTItMjkgMDc6MjE6MTQuMDQ5ICswMDowMCIsImRlbGV0ZWRBdCI6bnVsbH0sImJpZCI6NiwiaWF0IjoxNzk4NTI4ODc0fQ.Z9_aQiMQiCeLnJkoL05Fmg1zSDMc9mb6XjS0FkJt5ffC3zclA8S_t7hM_vWPs5Nptd9cP1wLkhsWkOB2nIi_PHD2yD3vjy1j8jyn0bx2q87YVf5acXWXfBabPsV7PldgE-_E9Q1KTmtSsLli9fBaj-K5o7407AtKTKWaqREpz-E
+Cookie: token=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJkYXRhIjp7ImlkIjoyNiwidXNlcm5hbWUiOiIiLCJlbWFpbCI6InJnci5zdHVkZW50QGV4YW1wbGUuY29tIiwicGFzc3dvcmQiOiIyNzkxYzlkOGRmNzg1Nzc4YzhhMzU2MzY5NTBlNmEwYyIsInJvbGUiOiJjdXN0b21lciIsImRlbHV4ZVRva2VuIjoiIiwibGFzdExvZ2luSXAiOiIwLjAuMC4wIiwicHJvZmlsZUltYWdlIjoiL2Fzc2V0cy9wdWJsaWMvaW1hZ2VzL3VwbG9hZHMvZGVmYXVsdC5zdmciLCJ0b3RwU2VjcmV0IjoiIiwiaXNBY3RpdmUiOnRydWUsImNyZWF0ZWRBdCI6IjIwMjYtMTItMjkgMDc6MjE6MTQuMDQ5ICswMDowMCIsInVwZGF0ZWRBdCI6IjIwMjYtMTItMjkgMDc6MjE6MTQuMDQ5ICswMDowMCIsImRlbGV0ZWRBdCI6bnVsbH0sImJpZCI6NiwiaWF0IjoxNzk4NTI4ODc0fQ.Z9_aQiMQiCeLnJkoL05Fmg1zSDMc9mb6XjS0FkJt5ffC3zclA8S_t7hM_vWPs5Nptd9cP1wLkhsWkOB2nIi_PHD2yD3vjy1j8jyn0bx2q87YVf5acXWXfBabPsV7PldgE-_E9Q1KTmtSsLli9fBaj-K5o7407AtKTKWaqREpz-E
+Content-Type: application/json
+Content-Length: 48
+
+{"id": {"$ne": -1}, "message": "RGR-lab-attack"}
+
+<<< RESPONSE HTTP/1.1 400 Bad Request
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Content-Type: application/json; charset=utf-8
+Content-Length: 24
+ETag: W/"18-TZmSoectbvrXU5bWnCwLZkFHnPk"
+Vary: Accept-Encoding
+Date: Tue, 29 Dec 2026 07:21:14 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+(затримка: 0.005 с)
+
+{"error":"Wrong Params"}

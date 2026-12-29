@@ -1,0 +1,32 @@
+=== V1: обхід входу через поле email, POST /rest/user/login ===
+Час (UTC): 2026-12-29T07:21:14Z
+Цільовий стенд: http://target:3000
+Вердикт: BLOCKED
+Пояснення: Статус 401
+
+--- Пара 1: POST /rest/user/login
+>>> REQUEST POST /rest/user/login HTTP/1.1
+Host: target:3000
+User-Agent: rgr-lab-tester
+Accept: application/json, text/html
+Content-Type: application/json
+Content-Length: 40
+
+{"email": "' OR 1=1--", "password": "x"}
+
+<<< RESPONSE HTTP/1.1 401 Unauthorized
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Content-Type: text/html; charset=utf-8
+Content-Length: 26
+ETag: W/"1a-ARJvVK+smzAF3QQve2mDSG+3Eus"
+Vary: Accept-Encoding
+Date: Tue, 29 Dec 2026 07:21:14 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+(затримка: 0.138 с)
+
+Invalid email or password.

@@ -1,0 +1,18 @@
+{
+  "url": "http://target:3000/#/search?q=apple",
+  "dialogs": [],
+  "restRequests": [
+    "GET http://target:3000/rest/admin/application-version",
+    "GET http://target:3000/rest/admin/application-configuration",
+    "GET http://target:3000/rest/languages",
+    "GET http://target:3000/rest/admin/application-version",
+    "GET http://target:3000/rest/admin/application-configuration",
+    "GET http://target:3000/rest/admin/application-configuration",
+    "GET http://target:3000/rest/admin/application-configuration",
+    "GET http://target:3000/rest/admin/application-configuration",
+    "GET http://target:3000/rest/products/search?q=",
+    "GET http://target:3000/rest/continue-code",
+    "GET http://target:3000/rest/admin/application-configuration"
+  ],
+  "payloadInDom": false
+}

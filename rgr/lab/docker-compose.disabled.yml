@@ -1,0 +1,6 @@
+# Override для V3–V5: стенд у режимі challenges.safetyMode: disabled (навчальний режим, лише ізольована мережа).
+# Запуск: docker compose -f docker-compose.yml -f docker-compose.disabled.yml up -d
+services:
+  target:
+    environment:
+      NODE_CONFIG: '{"challenges":{"safetyMode":"disabled"}}'

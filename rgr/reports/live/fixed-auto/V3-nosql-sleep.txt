@@ -1,0 +1,51 @@
+=== V3: затримка sleep(2000) у $where, GET /rest/products/:id/reviews ===
+Час (UTC): 2026-12-29T07:21:36Z
+Цільовий стенд: http://target:3000
+Вердикт: BLOCKED
+Пояснення: Затримки немає (0.01 с, статус 400)
+
+--- Пара 1: GET /rest/products/1/reviews
+>>> REQUEST GET /rest/products/1/reviews HTTP/1.1
+Host: target:3000
+User-Agent: rgr-lab-tester
+Accept: application/json, text/html
+
+<<< RESPONSE HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Content-Type: application/json; charset=utf-8
+Content-Length: 395
+ETag: W/"18b-X7tn62Fawua0Lm7ejqYa2IQRTmM"
+Vary: Accept-Encoding
+Date: Tue, 29 Dec 2026 07:21:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+(затримка: 0.027 с)
+
+{"status":"success","data":[{"message":"One of my favorites!","author":"admin@juice-sh.op","product":1,"likesCount":0,"likedBy":[],"_id":"iwgP9sfWPvYHp9qhe","liked":true},{"message":"Great! We'll have an apple party. Everyone brings an apple and - STUFFS IT DOWN EACH OTHER'S THROAT!","author":"basil@juice-sh.op","product":1,"likesCount":0,"likedBy":[],"_id":"xuoCrx8SJSGDGyheE","liked":true}]}
+
+--- Пара 2: GET /rest/products/sleep(2000)/reviews
+>>> REQUEST GET /rest/products/sleep(2000)/reviews HTTP/1.1
+Host: target:3000
+User-Agent: rgr-lab-tester
+Accept: application/json, text/html
+
+<<< RESPONSE HTTP/1.1 400 Bad Request
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Content-Type: application/json; charset=utf-8
+Content-Length: 24
+ETag: W/"18-TZmSoectbvrXU5bWnCwLZkFHnPk"
+Vary: Accept-Encoding
+Date: Tue, 29 Dec 2026 07:21:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+(затримка: 0.012 с)
+
+{"error":"Wrong Params"}

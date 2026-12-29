@@ -1,0 +1,195 @@
+diff --git a/frontend/src/app/search-result/search-result.component.ts b/frontend/src/app/search-result/search-result.component.ts
+index 45bce18..96b8d1c 100644
+--- a/frontend/src/app/search-result/search-result.component.ts
++++ b/frontend/src/app/search-result/search-result.component.ts
+@@ -10,7 +10,7 @@ import { type AfterViewInit, Component, NgZone, type OnDestroy, ViewChild, Chang
+ import { MatPaginator } from '@angular/material/paginator'
+ import { BehaviorSubject, forkJoin, type Subscription } from 'rxjs'
+ import { MatTableDataSource } from '@angular/material/table'
+-import { DomSanitizer, type SafeHtml } from '@angular/platform-browser'
++import { DomSanitizer } from '@angular/platform-browser'
+ import { TranslateModule } from '@ngx-translate/core'
+ import { SocketIoService } from '../Services/socket-io.service'
+ 
+@@ -49,7 +49,8 @@ export class SearchResultComponent implements OnDestroy, AfterViewInit {
+   public pageSizeOptions: number[] = []
+   public dataSource!: MatTableDataSource<ProductTableEntry>
+   public gridDataSource!: BehaviorSubject<ProductTableEntry[]>
+-  public searchValue?: SafeHtml
++  // Пошуковий рядок не довіряємо як HTML: [innerHTML] санітизує його Angular (CWE-79, виправлено в РГР)
++  public searchValue?: string
+   public resultsLength = 0
+   public currentPageSize = 15
+   @ViewChild(MatPaginator, { static: true }) paginator!: MatPaginator
+@@ -143,7 +144,7 @@ export class SearchResultComponent implements OnDestroy, AfterViewInit {
+         this.io.socket().emit('verifyLocalXssChallenge', queryParam)
+       }) // vuln-code-snippet hide-end
+       this.dataSource.filter = queryParam.toLowerCase()
+-      this.searchValue = this.sanitizer.bypassSecurityTrustHtml(queryParam) // vuln-code-snippet vuln-line localXssChallenge xssBonusChallenge
++      this.searchValue = queryParam
+       if (this.gridDataSourceSubscription) {
+         this.gridDataSourceSubscription.unsubscribe()
+       }
+diff --git a/routes/captcha.ts b/routes/captcha.ts
+index d874df7..9e1798b 100644
+--- a/routes/captcha.ts
++++ b/routes/captcha.ts
+@@ -19,7 +19,14 @@ export function captchas () {
+     const secondOperator = operators[Math.floor((Math.random() * 3))]
+ 
+     const expression = firstTerm.toString() + firstOperator + secondTerm.toString() + secondOperator + thirdTerm.toString()
+-    const answer = eval(expression).toString() // eslint-disable-line no-eval
++    const calc = (a: number, op: string, b: number) => op === '*' ? a * b : op === '+' ? a + b : a - b
++    const mul = (op: string) => op === '*'
++    let answer: string
++    if (mul(secondOperator) && !mul(firstOperator)) {
++      answer = calc(firstTerm, firstOperator, calc(secondTerm, secondOperator, thirdTerm)).toString()
++    } else {
++      answer = calc(calc(firstTerm, firstOperator, secondTerm), secondOperator, thirdTerm).toString()
++    }
+ 
+     const captcha = {
+       captchaId,
+diff --git a/routes/chat.ts b/routes/chat.ts
+index 2482f16..8a28762 100644
+--- a/routes/chat.ts
++++ b/routes/chat.ts
+@@ -147,7 +147,7 @@ export function chat () {
+         }),
+         execute: async ({ id }) => {
+           const productId = Number(id)
+-          return await db.reviewsCollection.find({ $where: 'this.product == ' + productId }) as Review[]
++          return await db.reviewsCollection.find({ product: productId }) as Review[]
+         }
+       }),
+ 
+diff --git a/routes/likeProductReviews.ts b/routes/likeProductReviews.ts
+index a8d120f..dc7753a 100644
+--- a/routes/likeProductReviews.ts
++++ b/routes/likeProductReviews.ts
+@@ -16,6 +16,9 @@ const sleep = async (ms: number) => await new Promise(resolve => setTimeout(reso
+ export function likeProductReviews () {
+   return async (req: Request, res: Response, next: NextFunction) => {
+     const id = req.body.id
++    if (typeof id !== 'string') {
++      return res.status(400).json({ error: 'Wrong Params' })
++    }
+     const user = security.authenticatedUsers.from(req)
+     if (!user) {
+       return res.status(401).json({ error: 'Unauthorized' })
+diff --git a/routes/login.ts b/routes/login.ts
+index fb9fce3..698a2f0 100644
+--- a/routes/login.ts
++++ b/routes/login.ts
+@@ -31,7 +31,7 @@ export function login () {
+ 
+   return (req: Request, res: Response, next: NextFunction) => {
+     verifyPreLoginChallenges(req) // vuln-code-snippet hide-line
+-    models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '${security.hash(req.body.password || '')}' AND deletedAt IS NULL`, { model: UserModel, plain: true }) // vuln-code-snippet vuln-line loginAdminChallenge loginBenderChallenge loginJimChallenge
++    models.sequelize.query('SELECT * FROM Users WHERE email = :email AND password = :password AND deletedAt IS NULL', { replacements: { email: String(req.body.email ?? ''), password: security.hash(String(req.body.password ?? '')) }, model: UserModel, plain: true }) // vuln-code-snippet vuln-line loginAdminChallenge loginBenderChallenge loginJimChallenge
+       .then((authenticatedUser) => { // vuln-code-snippet neutral-line loginAdminChallenge loginBenderChallenge loginJimChallenge
+         const user = utils.queryResultToJson(authenticatedUser)
+         if (user.data?.id && user.data.totpSecret !== '') {
+diff --git a/routes/search.ts b/routes/search.ts
+index 52e1a60..7d5af64 100644
+--- a/routes/search.ts
++++ b/routes/search.ts
+@@ -20,7 +20,7 @@ export function searchProducts () {
+   return (req: Request, res: Response, next: NextFunction) => {
+     let criteria: any = req.query.q === 'undefined' ? '' : req.query.q ?? ''
+     criteria = (criteria.length <= 200) ? criteria : criteria.substring(0, 200)
+-    models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`) // vuln-code-snippet vuln-line unionSqlInjectionChallenge dbSchemaChallenge
++    models.sequelize.query('SELECT * FROM Products WHERE ((name LIKE :q OR description LIKE :q) AND deletedAt IS NULL) ORDER BY name', { replacements: { q: `%${String(criteria)}%` } }) // vuln-code-snippet vuln-line unionSqlInjectionChallenge dbSchemaChallenge
+       .then(([products]: any) => {
+         const dataString = JSON.stringify(products)
+         if (challengeUtils.notSolved(challenges.unionSqlInjectionChallenge)) { // vuln-code-snippet hide-start
+diff --git a/routes/showProductReviews.ts b/routes/showProductReviews.ts
+index cac0be8..cce9fe5 100644
+--- a/routes/showProductReviews.ts
++++ b/routes/showProductReviews.ts
+@@ -28,12 +28,13 @@ global.sleep = (time: number) => {
+ export function showProductReviews () {
+   return (req: Request, res: Response, next: NextFunction) => {
+     // Truncate id to avoid unintentional RCE
+-    const id = !utils.isChallengeEnabled(challenges.noSqlCommandChallenge) ? Number(req.params.id) : utils.trunc(req.params.id, 40)
++    const id = Number(req.params.id)
++    if (!Number.isFinite(id)) { res.status(400).json({ error: 'Wrong Params' }); return }
+ 
+     // Measure how long the query takes, to check if there was a nosql dos attack
+     const t0 = new Date().getTime()
+ 
+-    db.reviewsCollection.find({ $where: 'this.product == ' + id }).then((reviews: Review[]) => {
++    db.reviewsCollection.find({ product: id }).then((reviews: Review[]) => {
+       const t1 = new Date().getTime()
+       challengeUtils.solveIf(challenges.noSqlCommandChallenge, () => { return (t1 - t0) > 2000 })
+       const user = security.authenticatedUsers.from(req)
+diff --git a/routes/trackOrder.ts b/routes/trackOrder.ts
+index 8771561..6dbdc42 100644
+--- a/routes/trackOrder.ts
++++ b/routes/trackOrder.ts
+@@ -12,10 +12,10 @@ import { challenges } from '../data/datacache'
+ export function trackOrder () {
+   return (req: Request, res: Response) => {
+     // Truncate id to avoid unintentional RCE
+-    const id = !utils.isChallengeEnabled(challenges.reflectedXssChallenge) ? String(req.params.id).replace(/[^\w-]+/g, '') : utils.trunc(req.params.id, 60)
++    const id = String(req.params.id).replace(/[^\w-]+/g, '')
+ 
+     challengeUtils.solveIf(challenges.reflectedXssChallenge, () => { return id.includes('<iframe src="javascript:alert(`xss`)">') })
+-    db.ordersCollection.find({ $where: `this.orderId === '${id}'` }).then((order: any) => {
++    db.ordersCollection.find({ orderId: id }).then((order: any) => {
+       const result = utils.queryResultToJson(order)
+       challengeUtils.solveIf(challenges.noSqlOrdersChallenge, () => { return result.data.length > 1 })
+       if (result.data[0] === undefined) {
+diff --git a/routes/updateProductReviews.ts b/routes/updateProductReviews.ts
+index c5d88cf..f39bd75 100644
+--- a/routes/updateProductReviews.ts
++++ b/routes/updateProductReviews.ts
+@@ -14,10 +14,14 @@ import * as db from '../data/mongodb'
+ export function updateProductReviews () {
+   return (req: Request, res: Response, next: NextFunction) => {
+     const user = security.authenticatedUsers.from(req) // vuln-code-snippet vuln-line forgedReviewChallenge
++    if (typeof req.body.id !== 'string' || typeof req.body.message !== 'string') {
++      res.status(400).json({ error: 'Wrong Params' })
++      return
++    }
+     db.reviewsCollection.update( // vuln-code-snippet neutral-line forgedReviewChallenge
+       { _id: req.body.id }, // vuln-code-snippet vuln-line noSqlReviewsChallenge forgedReviewChallenge
+       { $set: { message: req.body.message } },
+-      { multi: true } // vuln-code-snippet vuln-line noSqlReviewsChallenge
++      { multi: false } // vuln-code-snippet vuln-line noSqlReviewsChallenge
+     ).then(
+       (result: { modified: number, original: Array<{ author: any }> }) => {
+         challengeUtils.solveIf(challenges.noSqlReviewsChallenge, () => { return result.modified > 1 }) // vuln-code-snippet hide-line
+diff --git a/routes/userProfile.ts b/routes/userProfile.ts
+index ae53156..c067756 100644
+--- a/routes/userProfile.ts
++++ b/routes/userProfile.ts
+@@ -54,27 +54,7 @@ export function getUserProfile () {
+     const themeKey = config.get<string>('application.theme') as keyof typeof themes
+     const theme = themes[themeKey] || themes['bluegrey-lightgreen']
+ 
+-    if (utils.isChallengeEnabled(challenges.usernameXssChallenge)) {
+-      if (username?.match(/#{(.*)}/) !== null) {
+-        req.app.locals.abused_ssti_bug = true
+-        const code = username?.substring(2, username.length - 1)
+-        try {
+-          if (!code) {
+-            throw new Error('Username is null')
+-          }
+-          username = eval(code) // eslint-disable-line no-eval
+-        } catch (err) {
+-          username = '\\' + username
+-        }
+-      } else {
+-        username = '\\' + username
+-      }
+-      if (username) {
+-        template = template.replace(/_username_/g, username)
+-      }
+-    } else {
+-      template = template.replace(/_username_/g, '#{username}')
+-    }
++    template = template.replace(/_username_/g, '#{username}')
+     template = template.replace(/_emailHash_/g, security.hash(user?.email))
+     template = template.replace(/_title_/g, entities.encode(config.get<string>('application.name')))
+     template = template.replace(/_favicon_/g, favicon())

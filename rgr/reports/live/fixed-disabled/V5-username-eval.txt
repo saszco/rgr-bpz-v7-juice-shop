@@ -1,0 +1,70 @@
+=== V5: вираз #{7*7} в імені користувача, POST /profile -> GET /profile ===
+Час (UTC): 2026-12-29T07:21:14Z
+Цільовий стенд: http://target:3000
+Вердикт: BLOCKED
+Пояснення: У профілі виведено «#{7*7}»: вираз не виконано
+
+--- Пара 1: POST /profile
+>>> REQUEST POST /profile HTTP/1.1
+Host: target:3000
+User-Agent: rgr-lab-tester
+Accept: application/json, text/html
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJkYXRhIjp7ImlkIjoyNiwidXNlcm5hbWUiOiIiLCJlbWFpbCI6InJnci5zdHVkZW50QGV4YW1wbGUuY29tIiwicGFzc3dvcmQiOiIyNzkxYzlkOGRmNzg1Nzc4YzhhMzU2MzY5NTBlNmEwYyIsInJvbGUiOiJjdXN0b21lciIsImRlbHV4ZVRva2VuIjoiIiwibGFzdExvZ2luSXAiOiIwLjAuMC4wIiwicHJvZmlsZUltYWdlIjoiL2Fzc2V0cy9wdWJsaWMvaW1hZ2VzL3VwbG9hZHMvZGVmYXVsdC5zdmciLCJ0b3RwU2VjcmV0IjoiIiwiaXNBY3RpdmUiOnRydWUsImNyZWF0ZWRBdCI6IjIwMjYtMTItMjkgMDc6MjE6MTQuMDQ5ICswMDowMCIsInVwZGF0ZWRBdCI6IjIwMjYtMTItMjkgMDc6MjE6MTQuMDQ5ICswMDowMCIsImRlbGV0ZWRBdCI6bnVsbH0sImJpZCI6NiwiaWF0IjoxNzk4NTI4ODc0fQ.Z9_aQiMQiCeLnJkoL05Fmg1zSDMc9mb6XjS0FkJt5ffC3zclA8S_t7hM_vWPs5Nptd9cP1wLkhsWkOB2nIi_PHD2yD3vjy1j8jyn0bx2q87YVf5acXWXfBabPsV7PldgE-_E9Q1KTmtSsLli9fBaj-K5o7407AtKTKWaqREpz-E
+Cookie: token=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJkYXRhIjp7ImlkIjoyNiwidXNlcm5hbWUiOiIiLCJlbWFpbCI6InJnci5zdHVkZW50QGV4YW1wbGUuY29tIiwicGFzc3dvcmQiOiIyNzkxYzlkOGRmNzg1Nzc4YzhhMzU2MzY5NTBlNmEwYyIsInJvbGUiOiJjdXN0b21lciIsImRlbHV4ZVRva2VuIjoiIiwibGFzdExvZ2luSXAiOiIwLjAuMC4wIiwicHJvZmlsZUltYWdlIjoiL2Fzc2V0cy9wdWJsaWMvaW1hZ2VzL3VwbG9hZHMvZGVmYXVsdC5zdmciLCJ0b3RwU2VjcmV0IjoiIiwiaXNBY3RpdmUiOnRydWUsImNyZWF0ZWRBdCI6IjIwMjYtMTItMjkgMDc6MjE6MTQuMDQ5ICswMDowMCIsInVwZGF0ZWRBdCI6IjIwMjYtMTItMjkgMDc6MjE6MTQuMDQ5ICswMDowMCIsImRlbGV0ZWRBdCI6bnVsbH0sImJpZCI6NiwiaWF0IjoxNzk4NTI4ODc0fQ.Z9_aQiMQiCeLnJkoL05Fmg1zSDMc9mb6XjS0FkJt5ffC3zclA8S_t7hM_vWPs5Nptd9cP1wLkhsWkOB2nIi_PHD2yD3vjy1j8jyn0bx2q87YVf5acXWXfBabPsV7PldgE-_E9Q1KTmtSsLli9fBaj-K5o7407AtKTKWaqREpz-E
+Content-Type: application/json
+Content-Length: 22
+
+{"username": "#{7*7}"}
+
+<<< RESPONSE HTTP/1.1 302 Found
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Set-Cookie: token=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdGF0dXMiOiJzdWNjZXNzIiwiZGF0YSI6eyJpZCI6MjYsInVzZXJuYW1lIjoiI3s3Kjd9IiwiZW1haWwiOiJyZ3Iuc3R1ZGVudEBleGFtcGxlLmNvbSIsInBhc3N3b3JkIjoiMjc5MWM5ZDhkZjc4NTc3OGM4YTM1NjM2OTUwZTZhMGMiLCJyb2xlIjoiY3VzdG9tZXIiLCJkZWx1eGVUb2tlbiI6IiIsImxhc3RMb2dpbklwIjoiMC4wLjAuMCIsInByb2ZpbGVJbWFnZSI6Ii9hc3NldHMvcHVibGljL2ltYWdlcy91cGxvYWRzL2RlZmF1bHQuc3ZnIiwidG90cFNlY3JldCI6IiIsImlzQWN0aXZlIjp0cnVlLCJjcmVhdGVkQXQiOiIyMDI2LTEyLTI5VDA3OjIxOjE0LjA0OVoiLCJ1cGRhdGVkQXQiOiIyMDI2LTEyLTI5VDA3OjIxOjE0LjU4NFoiLCJkZWxldGVkQXQiOm51bGx9LCJpYXQiOjE3OTg1Mjg4NzV9.xLyaBTL_aDYyO0hBZT8BD0V2q7YM7KMyQ1YGEGzwvrpi1Jj-7kxpyikyvtjB0zd_pZ3j21mfx4y-qxaw8AWKLtnbSUrMF2SJycEvaN8w2KYTtEM-ON_Cb4SDwGIso4PBesi6nJrQ-76hDZNxJuzM4KpknxXuoL6SX6BOct1h_0w; Path=/
+Location: /profile
+Vary: Accept, Accept-Encoding
+Content-Type: text/html; charset=utf-8
+Content-Length: 37
+Date: Tue, 29 Dec 2026 07:21:14 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+(затримка: 0.114 с)
+
+<p>Found. Redirecting to /profile</p>
+
+--- Пара 2: GET /profile
+>>> REQUEST GET /profile HTTP/1.1
+Host: target:3000
+User-Agent: rgr-lab-tester
+Accept: application/json, text/html
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdGF0dXMiOiJzdWNjZXNzIiwiZGF0YSI6eyJpZCI6MjYsInVzZXJuYW1lIjoiI3s3Kjd9IiwiZW1haWwiOiJyZ3Iuc3R1ZGVudEBleGFtcGxlLmNvbSIsInBhc3N3b3JkIjoiMjc5MWM5ZDhkZjc4NTc3OGM4YTM1NjM2OTUwZTZhMGMiLCJyb2xlIjoiY3VzdG9tZXIiLCJkZWx1eGVUb2tlbiI6IiIsImxhc3RMb2dpbklwIjoiMC4wLjAuMCIsInByb2ZpbGVJbWFnZSI6Ii9hc3NldHMvcHVibGljL2ltYWdlcy91cGxvYWRzL2RlZmF1bHQuc3ZnIiwidG90cFNlY3JldCI6IiIsImlzQWN0aXZlIjp0cnVlLCJjcmVhdGVkQXQiOiIyMDI2LTEyLTI5VDA3OjIxOjE0LjA0OVoiLCJ1cGRhdGVkQXQiOiIyMDI2LTEyLTI5VDA3OjIxOjE0LjU4NFoiLCJkZWxldGVkQXQiOm51bGx9LCJpYXQiOjE3OTg1Mjg4NzV9.xLyaBTL_aDYyO0hBZT8BD0V2q7YM7KMyQ1YGEGzwvrpi1Jj-7kxpyikyvtjB0zd_pZ3j21mfx4y-qxaw8AWKLtnbSUrMF2SJycEvaN8w2KYTtEM-ON_Cb4SDwGIso4PBesi6nJrQ-76hDZNxJuzM4KpknxXuoL6SX6BOct1h_0w
+Cookie: token=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdGF0dXMiOiJzdWNjZXNzIiwiZGF0YSI6eyJpZCI6MjYsInVzZXJuYW1lIjoiI3s3Kjd9IiwiZW1haWwiOiJyZ3Iuc3R1ZGVudEBleGFtcGxlLmNvbSIsInBhc3N3b3JkIjoiMjc5MWM5ZDhkZjc4NTc3OGM4YTM1NjM2OTUwZTZhMGMiLCJyb2xlIjoiY3VzdG9tZXIiLCJkZWx1eGVUb2tlbiI6IiIsImxhc3RMb2dpbklwIjoiMC4wLjAuMCIsInByb2ZpbGVJbWFnZSI6Ii9hc3NldHMvcHVibGljL2ltYWdlcy91cGxvYWRzL2RlZmF1bHQuc3ZnIiwidG90cFNlY3JldCI6IiIsImlzQWN0aXZlIjp0cnVlLCJjcmVhdGVkQXQiOiIyMDI2LTEyLTI5VDA3OjIxOjE0LjA0OVoiLCJ1cGRhdGVkQXQiOiIyMDI2LTEyLTI5VDA3OjIxOjE0LjU4NFoiLCJkZWxldGVkQXQiOm51bGx9LCJpYXQiOjE3OTg1Mjg4NzV9.xLyaBTL_aDYyO0hBZT8BD0V2q7YM7KMyQ1YGEGzwvrpi1Jj-7kxpyikyvtjB0zd_pZ3j21mfx4y-qxaw8AWKLtnbSUrMF2SJycEvaN8w2KYTtEM-ON_Cb4SDwGIso4PBesi6nJrQ-76hDZNxJuzM4KpknxXuoL6SX6BOct1h_0w
+
+<<< RESPONSE HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Content-Security-Policy: img-src 'self' /assets/public/images/uploads/default.svg; script-src 'self' 'unsafe-eval'
+Content-Type: text/html; charset=utf-8
+Content-Length: 5110
+ETag: W/"13f6-lhOLZu65qrsedqkX7WjLgPe1sAQ"
+Vary: Accept-Encoding
+Date: Tue, 29 Dec 2026 07:21:14 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+(затримка: 0.175 с)
+
+<!DOCTYPE html><html lang="en"><head><title>OWASP Juice Shop</title><meta charset="utf-8"><meta name="description" content=""><meta name="keywords" content=""><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/x-icon" href="./assets/public/favicon_js.ico"><link rel="stylesheet" href="/vendor/beercss/beer.min.css"><link rel="stylesheet" href="/vendor/material-icons/material-icons.css"><link rel="stylesheet" href="./assets/public/css/roboto.css" type="text/css"><link rel="stylesheet" href="./assets/public/css/userProfile.css" type="text/css"><script type="module" src="/vendor/beercss/beer.min.js"></script><style>body { background: #303030 !important; color: #FFFFFF !important; }
+article { background: #3e3e3e !important; }
+button.fill { background-color: #4f6f7a !important; color: #FFFFFF !important; }
+.profile-field label { color: #FFFFFF !important; font-size: 13px !important; display: block !important; margin-bottom: 4px; }
+.profile-field input { border: 1px solid #FFFFFF !important; border-radius: 4px !important; padding: 12px !important; font-size: 14px !important; color: #FFFFFF !important; background: transparent !important; width: 100% !important; box-sizing: border-box !important; height: auto !important; min-height: 44px !important; }
+.profile-field input::placeholder { color: rgba(255,255,255,0.5); font-size: 0.85em; }
+.profile-field { margin-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #FFFFFF; }
+.brand img { max-height: 50px; width: auto; }
+.brand span { font: 500 20px/32px Roboto,"Helvetica Neue",sans-serif; }</style></head><body><header style="background: #4f6f7a; padding: 8px 16px;"><nav><a href="./#/" style="color: #FFFFFF; text-decoration:none;"><i class="material-icons">arrow_back</i></a><a href="./#/" style="color: #FFFFFF; text-decoration:none;">Back</a><a class="brand" href="./#/"><img src="assets/public/images/JuiceShop_Logo.png" alt="OWASP Juice Shop Logo"><span class="app-title">OWASP Juice Shop</span></a><div class="max"></div></nav></header><main style="padding: 16px;"><article id="card" style="min-width: 300px; max-width: 900px; margin: 24px auto; padding: 24px; border-radius: 12px;"><h5 style="color: #FFFFFF; margin-bottom: 16px;">User Profile</h5><div class="grid"><div class="s12 m12 l6"><img class="img-rounded" src="/assets/public/images/uploads/default.svg" alt="profile picture" width="90%" height="236" style="margin-right: 5%; margin-left: 5%;"><p style="margin-top: 8px; color: #FFFFFF; text-align: center;">#{7*7}</p><form action="./profile/image/file" style="margin-top: 16px; width: 90%; margin-right: auto; margin-left: auto;" method="post" enctype="multipart/form-data"><div class="profile-field"><label for="picture">File Upload:</label><input id="picture" type="file" accept="image/*" name="file" size="150" aria-label="Input for selecting the profile picture"></div><button class="fill" type="submit" style="margin-top: 8px; text-transform: capitalize;" aria-label="Button to upload the profile picture">Upload Picture</button></form><div class="breakLine" style="margin-top: 12px; margin-bottom: 12px; width: 90%; margin-right: auto; margin-left: auto;"><div class="line"><div></div></div><div class="textOnLine" style="color: #FFFFFF;">or</div><div class="line"><div></div></div></div><form action="./profile/image/url" style="margin-top: 8px; width: 90%; margin-right: auto; margin-left: auto;" method="post"><div class="profile-field"><label for="url">Image URL:</label><input id="url" type="text" name="imageUrl" placeholder="e.g. https://www.gravatar.com/avatar/6a925911b8da7b855e612175f19d73e7" aria-label="Text field for the image link"></div><button class="fill" id="submitUrl" type="submit" style="margin-top: 8px; text-transform: capitalize;" aria-label="Button to include image from link">Link Image</button></form></div><div class="s12 m12 l6"><form action="./profile" method="post" style="width: 90%;  …[обрізано]

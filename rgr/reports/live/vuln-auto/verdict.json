@@ -1,0 +1,33 @@
+{
+  "target": "http://target:3000",
+  "results": {
+    "00-control-login-wrong-password": {
+      "verdict": "CONTROL",
+      "note": "Звичайна відмова входу: 401 (для порівняння з V1)."
+    },
+    "V1-login-bypass": {
+      "verdict": "EXPLOITED",
+      "note": "Отримано токен для admin@juice-sh.op"
+    },
+    "V2-union-search": {
+      "verdict": "EXPLOITED",
+      "note": "У відповіді товарів з'явилися email і хеші паролів користувачів"
+    },
+    "V3-nosql-sleep": {
+      "verdict": "BLOCKED",
+      "note": "Затримки немає (0.02 с, статус 200)"
+    },
+    "V4-track-order-leak": {
+      "verdict": "BLOCKED",
+      "note": "Повернуто 1 запис(ів), статус 200"
+    },
+    "V5-username-eval": {
+      "verdict": "BLOCKED",
+      "note": "У профілі виведено «#{7*7}»: вираз не виконано"
+    },
+    "V6-ne-mass-update": {
+      "verdict": "EXPLOITED",
+      "note": "Змінено 29 відгуків одним запитом"
+    }
+  }
+}

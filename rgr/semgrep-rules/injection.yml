@@ -1,0 +1,22 @@
+rules:
+  - id: sequelize-raw-query-template-literal
+    languages: [typescript]
+    severity: ERROR
+    message: "Raw SQL query built with template literal (CWE-89)"
+    metadata: { cwe: "CWE-89" }
+    pattern: $M.sequelize.query(`...${...}...`, ...)
+  - id: mongo-where-string-concat
+    languages: [typescript]
+    severity: ERROR
+    message: "NoSQL $where built from string (CWE-943)"
+    metadata: { cwe: "CWE-943" }
+    patterns:
+      - pattern-either:
+          - pattern: "{ $where: `...${...}...` }"
+          - pattern: "{ $where: $A + $B }"
+  - id: eval-dynamic-code
+    languages: [typescript]
+    severity: ERROR
+    message: "eval() on dynamic data (CWE-95)"
+    metadata: { cwe: "CWE-95" }
+    pattern: eval($X)

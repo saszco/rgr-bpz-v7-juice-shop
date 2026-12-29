@@ -1,0 +1,6 @@
+== juice-shop
+# pass 0
+# fail 9
+== juice-shop-fixed
+# pass 9
+# fail 0

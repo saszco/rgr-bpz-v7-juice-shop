@@ -1,0 +1,11 @@
+00-control-login-wrong-password  CONTROL    Звичайна відмова входу: 401 (для порівняння з V1).
+V1-login-bypass                  EXPLOITED  Отримано токен для admin@juice-sh.op
+V2-union-search                  EXPLOITED  У відповіді товарів з'явилися email і хеші паролів користувачів
+V3-nosql-sleep                   BLOCKED    Затримки немає (0.02 с, статус 200)
+V4-track-order-leak              BLOCKED    Повернуто 1 запис(ів), статус 200
+V5-username-eval                 BLOCKED    У профілі виведено «#{7*7}»: вираз не виконано
+V6-ne-mass-update                EXPLOITED  Змінено 29 відгуків одним запитом
+xss-control-apple: диалогів alert = 0
+xss-attack-search: диалогів alert = 1
+ℹ pass 3
+ℹ fail 4

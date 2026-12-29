@@ -1,0 +1,21 @@
+== vuln
+Unable to find image 'curlimages/curl:latest' locally
+latest: Pulling from curlimages/curl
+8734869707bc: Pulling fs layer
+8734869707bc: Download complete
+8734869707bc: Pull complete
+Digest: sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
+Status: Downloaded newer image for curlimages/curl:latest
+search apple: {"status":"success","data":[{"id":1,"name":"Apple Juice (1000ml)","description":"The all-time classic.","price":1.99,"de
+search status: 200
+reviews 1: 200
+login wrong creds: 401
+captcha: 401
+captcha2: {"captchaId":0,"captcha":"10-6*4","answer":"-14"}
+== fixed
+search apple: {"status":"success","data":[{"id":1,"name":"Apple Juice (1000ml)","description":"The all-time classic.","price":1.99,"de
+search status: 200
+reviews 1: 200
+login wrong creds: 401
+captcha: 401
+captcha2: {"captchaId":0,"captcha":"4*8+5","answer":"37"}

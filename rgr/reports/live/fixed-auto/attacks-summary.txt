@@ -1,0 +1,11 @@
+00-control-login-wrong-password  CONTROL    Звичайна відмова входу: 401 (для порівняння з V1).
+V1-login-bypass                  BLOCKED    Статус 401
+V2-union-search                  BLOCKED    Статус 200, записів користувачів немає
+V3-nosql-sleep                   BLOCKED    Затримки немає (0.01 с, статус 400)
+V4-track-order-leak              BLOCKED    Повернуто 1 запис(ів), статус 200
+V5-username-eval                 BLOCKED    У профілі виведено «#{7*7}»: вираз не виконано
+V6-ne-mass-update                BLOCKED    Змінено None, статус 400
+xss-control-apple: диалогів alert = 0
+xss-attack-search: диалогів alert = 0
+ℹ pass 7
+ℹ fail 0

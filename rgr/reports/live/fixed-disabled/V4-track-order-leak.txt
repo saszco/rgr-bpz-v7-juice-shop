@@ -1,0 +1,51 @@
+=== V4: витік замовлень, GET /rest/track-order/:id ===
+Час (UTC): 2026-12-29T07:21:14Z
+Цільовий стенд: http://target:3000
+Вердикт: BLOCKED
+Пояснення: Повернуто 1 запис(ів), статус 200
+
+--- Пара 1: GET /rest/track-order/0
+>>> REQUEST GET /rest/track-order/0 HTTP/1.1
+Host: target:3000
+User-Agent: rgr-lab-tester
+Accept: application/json, text/html
+
+<<< RESPONSE HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Content-Type: application/json; charset=utf-8
+Content-Length: 45
+ETag: W/"2d-Dl07DsMJKKyeux4Bxb70n/Cccwg"
+Vary: Accept-Encoding
+Date: Tue, 29 Dec 2026 07:21:14 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+(затримка: 0.028 с)
+
+{"status":"success","data":[{"orderId":"0"}]}
+
+--- Пара 2: GET /rest/track-order/%27%20%7C%7C%20true%20%7C%7C%20%27
+>>> REQUEST GET /rest/track-order/%27%20%7C%7C%20true%20%7C%7C%20%27 HTTP/1.1
+Host: target:3000
+User-Agent: rgr-lab-tester
+Accept: application/json, text/html
+
+<<< RESPONSE HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Content-Type: application/json; charset=utf-8
+Content-Length: 48
+ETag: W/"30-VPYft0LF6FQ9ilmIEEyXKvQj5EU"
+Vary: Accept-Encoding
+Date: Tue, 29 Dec 2026 07:21:14 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+(затримка: 0.014 с)
+
+{"status":"success","data":[{"orderId":"true"}]}

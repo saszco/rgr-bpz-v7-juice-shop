@@ -1,0 +1,22 @@
+# Ізольований стенд РГР (варіант 7): OWASP Juice Shop + контейнер-тестувальник.
+# Мережа internal: true — немає маршруту до зовнішньої мережі, порти назовні не публікуються.
+name: rgr-v7
+services:
+  target:
+    image: ${TARGET_IMAGE:-juice-shop:v20.5.0-vuln}
+    networks: [labnet]
+    healthcheck:
+      test: ["CMD", "/nodejs/bin/node", "-e", "fetch('http://localhost:3000/rest/admin/application-version').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      retries: 30
+  tester:
+    image: mcr.microsoft.com/playwright:v1.57.0-noble
+    working_dir: /tests
+    volumes: ["./tests:/tests", "../reports:/reports"]
+    environment: { TARGET: "http://target:3000" }
+    networks: [labnet]
+    depends_on: { target: { condition: service_healthy } }
+    entrypoint: ["sleep", "infinity"]
+networks:
+  labnet:
+    internal: true
