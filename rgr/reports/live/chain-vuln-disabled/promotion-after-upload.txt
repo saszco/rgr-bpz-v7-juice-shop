@@ -1,0 +1,41 @@
+=== GET /promotion після завантаження ===
+Час (UTC): 2026-12-29T07:41:21Z
+Цільовий стенд: http://target:3000
+Пояснення: Маркер у HTML сторінки означає, що вміст субтитрів вставлено без екранування.
+
+--- Пара 1: GET /promotion
+>>> REQUEST GET /promotion HTTP/1.1
+User-Agent: rgr-lab-tester
+
+<<< RESPONSE HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Content-Type: text/html; charset=utf-8
+Content-Length: 3660
+ETag: W/"e4c-F2FzMKYdctLbqK8U5lzM/SkDOE8"
+Vary: Accept-Encoding
+Date: Tue, 29 Dec 2026 07:41:21 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!DOCTYPE html><html lang="en"><head><title>OWASP Juice Shop</title><meta charset="utf-8"><meta name="description" content=""><meta name="keywords" content=""><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/x-icon" href="./assets/public/favicon_js.ico"><link rel="stylesheet" href="/vendor/beercss/beer.min.css"><link rel="stylesheet" href="/vendor/material-icons/material-icons.css"><link rel="stylesheet" href="./assets/public/css/roboto.css" type="text/css"><script type="module" src="/vendor/beercss/beer.min.js"></script><style>body { background: #303030 !important; color: #FFFFFF !important; }
+article { background: #3e3e3e !important; }
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #FFFFFF; }
+.brand img { max-height: 50px; width: auto; }
+.brand span { font: 500 20px/32px Roboto,"Helvetica Neue",sans-serif; }
+video {
+min-width: 320px;
+width: 100%;
+display: block;
+margin-bottom: 5px;
+height: 50vh;
+outline: none;
+}
+@media (max-width: 900px) {
+  .app-title {
+    display: none !important;
+  }
+}</style></head><body><header style="background: #4f6f7a; padding: 8px 16px;"><nav><a href="./#/" style="color: #FFFFFF; text-decoration:none;"><i class="material-icons">arrow_back</i></a><a href="./#/" style="color: #FFFFFF; text-decoration:none;">Back</a><a class="brand" href="./#/"><img src="assets/public/images/JuiceShop_Logo.png" alt="OWASP Juice Shop Logo"><span class="app-title">OWASP Juice Shop</ …[обрізано]

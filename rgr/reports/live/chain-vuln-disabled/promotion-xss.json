@@ -1,0 +1,9 @@
+{
+  "url": "http://target:3000/promotion",
+  "dialogs": [
+    {
+      "type": "alert",
+      "message": "RGR-XSS"
+    }
+  ]
+}
