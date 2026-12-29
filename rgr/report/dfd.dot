@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=LR; fontname="Times New Roman"; node [fontname="Times New Roman", fontsize=11]; edge [fontname="Times New Roman", fontsize=10];
+  subgraph cluster_client { label="Межа довіри 1: недовірене середовище"; style=dashed; color="#a33";
+    U [label="Користувач /\nзловмисник\n(браузер)", shape=box]; }
+  subgraph cluster_srv { label="Межа довіри 2: контейнер застосунку (Node.js)"; style=dashed; color="#36a";
+    P1 [label="P1: Angular SPA\n(статика)", shape=ellipse];
+    P2 [label="P2: REST API\n(Express-маршрути)", shape=ellipse];
+    P3 [label="P3: Рендеринг профілю\n(pug)", shape=ellipse];
+    P4 [label="P4: B2B-обробник\n(vm, notevil)", shape=ellipse]; }
+  subgraph cluster_data { label="Межа довіри 3: сховища даних"; style=dashed; color="#383";
+    D1 [label="D1: SQLite\n(Users, Products)", shape=cylinder];
+    D2 [label="D2: MarsDB\n(reviews, orders)", shape=cylinder];
+    D3 [label="D3: Файлова система\n(ftp, uploads, logs)", shape=cylinder]; }
+  U -> P1 [label="1 HTTP GET"]; U -> P2 [label="2 JSON/запити\n(email, q, id, message)"];
+  U -> P3 [label="3 GET /profile"];
+  P2 -> D1 [label="4 SQL (login, search)"]; P2 -> D2 [label="5 NoSQL (reviews, orders)"];
+  P2 -> D3 [label="6 файли"]; P3 -> D1 [label="7 читання username"];
+  P2 -> U [label="8 відповідь JSON"]; P3 -> U [label="9 HTML"];
+  U -> P4 [label="10 POST /b2b/v2/orders"]; P4 -> U [label="11 відповідь"];
+}

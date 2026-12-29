@@ -1,0 +1,15 @@
+\usepackage{setspace}\onehalfspacing
+\usepackage{fancyhdr}\usepackage{fvextra}\usepackage{etoolbox}\usepackage{float}\usepackage{caption}\usepackage{titlesec}
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true,fontsize=\footnotesize,formatcom=\singlespacing}
+\addto\captionsukrainian{\renewcommand{\figurename}{Рисунок}}
+\renewcommand{\thefigure}{1.\arabic{figure}}
+\captionsetup{labelsep=endash,font={small,stretch=1}}
+\AtBeginEnvironment{longtable}{\small\singlespacing}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parindent}{1.25cm}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
+\titleformat{\section}{\normalfont\bfseries\fontsize{14}{17}\selectfont\centering\MakeUppercase}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\bfseries\fontsize{14}{17}\selectfont}{}{0pt}{}
+\usepackage{xurl}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
